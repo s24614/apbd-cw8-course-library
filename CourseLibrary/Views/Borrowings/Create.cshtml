@@ -1,0 +1,36 @@
+@model CourseLibrary.Models.BorrowingForm
+@{
+    ViewData["Title"] = "Nowe wypożyczenie";
+    var books = (SelectList)ViewData["Books"]!;
+}
+
+<h1 class="mb-3">Nowe wypożyczenie</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="BookId" class="form-label"></label>
+                <select asp-for="BookId" asp-items="books" class="form-select">
+                    <option value="">— wybierz książkę —</option>
+                </select>
+                <span asp-validation-for="BookId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BorrowerName" class="form-label"></label>
+                <input asp-for="BorrowerName" class="form-control" placeholder="np. Jan Kowalski" />
+                <span asp-validation-for="BorrowerName" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Zarejestruj wypożyczenie</button>
+            <a class="btn btn-secondary ms-2" asp-controller="Books" asp-action="Index">Anuluj</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
